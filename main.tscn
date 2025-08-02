@@ -1,0 +1,28 @@
+[gd_scene load_steps=6 format=3 uid="uid://c3nbt1tq1656g"]
+
+[ext_resource type="PackedScene" uid="uid://5utlxj11cqd" path="res://spectator_camera.tscn" id="1_awb8n"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_4fwty"]
+
+[sub_resource type="Sky" id="Sky_cedul"]
+sky_material = SubResource("ProceduralSkyMaterial_4fwty")
+
+[sub_resource type="Environment" id="Environment_bcgu5"]
+background_mode = 2
+sky = SubResource("Sky_cedul")
+
+[sub_resource type="BoxMesh" id="BoxMesh_ltu60"]
+
+[node name="Main" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_bcgu5")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_ltu60")
+skeleton = NodePath("../WorldEnvironment")
+
+[node name="SpectatorCamera" parent="." instance=ExtResource("1_awb8n")]
+transform = Transform3D(1, 0, 0, 0, 0.892806, 0.450441, 0, -0.450441, 0.892806, 0, 2.18848, 3.54653)
